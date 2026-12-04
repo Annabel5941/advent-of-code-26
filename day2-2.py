@@ -37,3 +37,12 @@ for colour in output_order:
     output += colour * color_count[colour]
 
 print(output)
+
+
+##slightly neater solution:
+#each time you repeat a colour you move 6
+#each time you change, you move 5 (or subtract 1)
+#so, we can count how many total letters, multiply by 6, and subtract the number of changes
+#if it contains an o, we know if most overall make "5" changes, as it has changed by 5 places in the array
+#so... it would become 6 * total - 5
+#or if there wasnt an o: 6 * total - (distance from r to last colour in the array that appears in the input, in reverse)
