@@ -164,4 +164,38 @@ while changeMade:
 for row in grid:
     print(''.join(row))
 print()
+
+
+#calculate time to print
+print_time = {
+    "|": 2,
+    "-": 3,
+    "F": 5,
+    "7": 7,
+    "L": 11,
+    "J": 13,
+    ".": 0,
+    "#": 0
+}
+
+def time_for_position(position):
+    char = grid[position[0]][position[1]]
+
+    time = int(print_time[char])
+
+    #increases by 1 for each ROW
+    multiplying_factor = 1 + position[0] + 1000*position[1]
+
+    return time * multiplying_factor
+
+def time_to_print_grid(grid):
+    total_time = 0
+
+    for i in range(len(grid)):
+        for j in range(len(grid[i])):
+            total_time += time_for_position([i,j])
+
+    return total_time
+
+print(time_to_print_grid(grid))
     
